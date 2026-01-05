@@ -1,7 +1,7 @@
 defineModule(sim, list(
-  name = "spades_ws3_scfm_FRESH",
-  description = "Module to plot fire and harvest time series after simulation completes",
-  keywords = c("plotting", "visualization", "fire", "harvest"),
+  name = "spades_ws3_scfm_diag_FRESH",
+  description = "Module to plot harvest and fire diagnostic plots at the end of simulation. Designed to run with both the scfm module and WS3_FRESH",
+  keywords = c("plotting", "visualization", "fire", "harvest","WS3","scfm"),
   authors = c(person("Allen", "Larocque", email = NA, role = c("aut", "cre"))),
   childModules = character(0),
   version = list(SpaDES.core = "0.2.5.9000", spades_ws3_diagnostics = "0.0.1"),
@@ -27,13 +27,13 @@ defineModule(sim, list(
 
 ## event types
 
-doEvent.spades_ws3_diagnostics = function(sim, eventTime, eventType) {
+doEvent.spades_ws3_scfm_diag_FRESH = function(sim, eventTime, eventType) {
   switch(
     eventType,
     init = {
       sim <- Init(sim)
       # Schedule plot event at the end of simulation to run after all other modules
-      sim <- scheduleEvent(sim, end(sim), "spades_ws3_diagnostics", "plot", eventPriority = .last())
+      sim <- scheduleEvent(sim, end(sim), "spades_ws3_scfm_diag_FRESH", "plot", eventPriority = .last())
     },
     plot = {
       sim <- Plot(sim)
